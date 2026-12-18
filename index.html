@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4a0f1d">
+<title>لوحة الإدارة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ef;--panel:#fff;--ink:#241418;--soft:#6f5f63;--faint:#a99ca0;--line:#e9dfdf;--b:#6d1a2c;--deep:#3d0b18;--b2:#9b3149;--gold:#f0c987;--gold2:#c8912c;--tint:#f5eaec;--ok:#1e6b34;--okt:#e4f3e8;--bad:#b5311f;--font:'Cairo',Tahoma,sans-serif;--sh:0 1px 2px #2b171c0d,0 4px 14px #2b171c0a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55}
+button,input,textarea{font-family:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+svg.i{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.shell{display:flex;min-height:100vh}
+.sidebar{width:248px;flex-shrink:0;background:var(--deep);color:#e9cfd5;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;border-inline-end:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:18px;color:#fff;padding:0 8px 20px;margin-bottom:10px;border-bottom:1px solid #ffffff1a}
+.brand i{width:38px;height:38px;border-radius:11px;background:var(--gold);color:var(--deep);display:grid;place-items:center;font-style:normal;font-size:19px}
+.brand small{display:block;font-size:11.5px;font-weight:600;color:#c9a9b0}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button,.side-btn{display:flex;align-items:center;gap:11px;border:0;background:transparent;color:#dcc0c7;padding:11px 12px;border-radius:10px;font:700 14.5px var(--font);text-align:start;cursor:pointer;width:100%;transition:background .15s}
+.nav button:hover,.side-btn:hover{background:#ffffff12;color:#fff}
+.nav button.active{background:var(--gold);color:var(--deep);font-weight:900}
+.nav .badge{margin-inline-start:auto;background:var(--bad);color:#fff;font-size:11px;padding:0 7px;border-radius:99px}
+.sp{flex:1}
+.main{flex:1;min-width:0;padding:28px 34px 70px;max-width:1040px}
+.topbar{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.topbar h1{font-size:25px;margin:0;font-weight:900;line-height:1.2}
+.date{font-size:13.5px;color:var(--soft);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:2px}
+.kpi .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;margin-bottom:8px;background:var(--bgc);color:var(--fg)}
+.c1{--bgc:var(--tint);--fg:var(--b)}.c2{--bgc:#fbf1dc;--fg:var(--gold2)}.c3{--bgc:var(--okt);--fg:var(--ok)}.c4{--bgc:#fbe7e3;--fg:var(--bad)}
+.kpi .lbl{font-size:12.5px;color:var(--soft);font-weight:700}
+.kpi .val{font-size:29px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1.5fr;gap:16px;align-items:stretch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--sh)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.panel-head h2{font-size:15.5px;margin:0;font-weight:800}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--soft);font-weight:700}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:5px}
+.code{background:var(--b);color:#fff;border:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.code .lbl{font-weight:700;color:#f0d3d9;font-size:13.5px}
+.code .big{font-size:54px;font-weight:900;letter-spacing:10px;direction:ltr;text-align:center;line-height:1.1;padding:14px 0;border-radius:10px;background:#00000026;margin:10px 0}
+.code small{color:#f0d3d9;font-size:12.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--b);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:800 14px var(--font);cursor:pointer;transition:filter .15s,transform .05s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}
+.btn.gold{background:var(--gold);color:var(--deep)}.btn.alt{background:var(--tint);color:var(--b)}.btn.ghost{background:none;color:var(--soft)}.btn.danger{background:var(--bad)}
+.btn:disabled{opacity:.55;cursor:wait}
+input,textarea{width:100%;padding:12px 14px;margin:5px 0;border:1.5px solid var(--line);border-radius:10px;font:600 15px var(--font);background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px #6d1a2c1f}
+.ltr{direction:ltr;text-align:right}
+.srow{display:flex;gap:8px}.srow input{margin:0}
+.search{position:relative;flex:1}.search svg{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);color:var(--faint)}.search input{padding-inline-start:40px}
+.cards{display:flex;flex-direction:column;gap:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:14px;box-shadow:var(--sh)}
+.pick{cursor:pointer;transition:border-color .15s}.pick:hover{border-color:var(--b)}
+.av{width:42px;height:42px;border-radius:50%;background:var(--tint);color:var(--b);display:grid;place-items:center;font-weight:900;flex-shrink:0}
+.av.done{background:var(--okt);color:var(--ok)}
+.info{flex:1;min-width:0}.info b{font-size:15px}
+.meta{font-size:12.5px;color:var(--soft);margin-top:1px;font-weight:600}
+.pill{background:var(--okt);color:var(--ok);font-size:12.5px;font-weight:800;padding:3px 12px;border-radius:999px;white-space:nowrap}
+.count-pill{background:var(--tint);color:var(--b);font-size:12.5px;font-weight:800;padding:4px 14px;border-radius:999px}
+label.f{display:block;font-size:13px;color:var(--soft);font-weight:700;margin-top:10px}
+.empty{text-align:center;color:var(--soft);padding:40px 10px;font-weight:700}
+.empty svg{width:34px;height:34px;display:block;margin:0 auto 8px;color:var(--faint)}
+.sk{background:linear-gradient(90deg,#efe6e6 25%,#f8f2f2 50%,#efe6e6 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:10px;height:64px}
+@keyframes sk{to{background-position:-200% 0}}
+.bar{height:8px;border-radius:9px;background:var(--tint);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--b2),var(--gold2));border-radius:9px;transition:width .4s}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--deep);color:#fff;padding:11px 22px;border-radius:10px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%)}.toast.err{background:var(--bad)}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;z-index:200;background:#241418aa;backdrop-filter:blur(3px)}
+#login{display:flex;background:linear-gradient(185deg,var(--b),var(--deep))}
+.box{background:#fff;border-radius:16px;padding:28px 24px;width:100%;max-width:370px;text-align:center;box-shadow:0 24px 60px #0004;max-height:92vh;overflow:auto}
+.box h2{margin:0 0 6px;font-size:20px;font-weight:900}.box .btn{width:100%;margin-top:8px}
+.box .lg{width:60px;height:60px;border-radius:16px;background:var(--gold);display:grid;place-items:center;font-size:30px;margin:0 auto 12px}
+.box .sub{color:var(--soft);font-size:13px;margin:0 0 12px}
+.msg-prev{background:#f4faf5;border:1px dashed #b9dcc1;border-radius:10px;padding:10px 12px;font-size:13.5px;color:#25402c;margin-top:8px;white-space:pre-wrap}
+.hint{font-size:12px;color:var(--soft);margin-top:2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed var(--b2);background:var(--tint);color:var(--b);border-radius:99px;padding:8px 14px;font:800 13.5px var(--font);cursor:pointer}.chip:hover{background:var(--b);color:#fff}.chip svg{width:15px;height:15px}.btn.sm{padding:7px 12px;font-size:12.5px}.dacts{display:flex;gap:6px;flex-wrap:wrap}.box .btn.rdd{margin-top:6px}
+.tabbar{display:none}
+@media(max-width:860px){
+ .shell{flex-direction:column}
+ .sidebar{width:100%;height:auto;position:sticky;top:0;z-index:50;padding:10px 12px;flex-direction:row;align-items:center;border:0}
+ .brand{padding:0;margin:0;border:0;font-size:16px}.brand small,.sp,.side-btn span{display:none}
+ .nav{display:none}.side-btn{width:auto;padding:9px;margin-inline-start:auto}.side-btn+.side-btn{margin:0}
+ .tabbar{display:flex;position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid var(--line);z-index:60;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 11.5px var(--font);color:var(--soft);padding:6px 0;border-radius:10px;cursor:pointer}
+ .tabbar button.active{color:var(--b);background:var(--tint)}
+ .main{padding:18px 14px 100px}.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.code .big{font-size:44px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="shell">
+ <aside class="sidebar">
+  <div class="brand"><i>☕</i><div>لوحة الإدارة<small id="bn">برنامج الولاء</small></div></div>
+  <div class="nav" id="nav"></div>
+  <div class="sp"></div>
+  <button class="side-btn" id="rf" aria-label="تحديث البيانات"></button>
+  <button class="side-btn" id="lo" aria-label="تسجيل خروج"></button>
+ </aside>
+ <main class="main" id="main" aria-live="polite"></main>
+</div>
+<nav class="tabbar" id="tabs"></nav>
+<div class="ov" id="login"><div class="box"><div class="lg">☕</div><h2>دخول الموظفين</h2><p class="sub">اكتب كلمة سر الإدارة للمتابعة</p><input id="lp" type="password" class="ltr" placeholder="كلمة سر الإدارة" autocomplete="current-password"><button class="btn gold" id="lb">دخول</button></div></div>
+<div class="ov" id="modal"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbxvcwKCnf1tXBnm16QN1sHhvpl3VfrVjDVavL6cs2sE_Yzbwma3DAbpotG20nncfwiY/exec';
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const AR={'Wrong admin password.':'كلمة سر الإدارة غلط.','No customer with this number.':'مفيش عميل بالرقم ده.','Not enough points.':'النقاط مش كفاية.','Enter points and a reason.':'اكتب عدد النقاط والسبب.','Enter a deal name and points.':'اكتب اسم العرض وعدد النقاط.','Deal not found.':'العرض مش موجود.','Unknown action.':'حصل خطأ.'};
+const IC={
+ home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+ cust:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.3c2.2.6 3.5 2.6 3.5 5.7"/>',
+ deals:'<path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
+ due:'<path d="M18 16V11a6 6 0 10-12 0v5l-2 2h16z"/><path d="M10 21h4"/>',
+ sets:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
+ rf:'<path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+ lo:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+ copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/>',
+ users:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+ walk:'<path d="M3 12l5 5L21 6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ gift:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/>',
+ wa:'<path d="M21 12a9 9 0 01-13.4 7.8L3 21l1.3-4.4A9 9 0 1121 12z"/>'
+};
+const ico=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const NAV=[['home','نظرة عامة'],['cust','العملاء'],['deals','العروض'],['due','التذكير'],['sets','الإعدادات']];
+$('#nav').innerHTML=NAV.map(([k,l])=>`<button data-k="${k}">${ico(k)}<span>${l}</span></button>`).join('');
+$('#tabs').innerHTML=NAV.map(([k,l])=>`<button data-k="${k}">${ico(k)}${l}</button>`).join('');
+$('#rf').innerHTML=ico('rf')+'<span>تحديث البيانات</span>';$('#lo').innerHTML=ico('lo')+'<span>تسجيل خروج</span>';
+
+let PASS='',cur='home',queue=[],qi=0,TPL='';try{PASS=localStorage.getItem('ap')||''}catch(e){}
+async function call(d){d.pass=PASS;const r=await fetch(API,{method:'POST',body:JSON.stringify(d)});const j=await r.text().then(t=>{try{return JSON.parse(t)}catch(e){throw new Error('الرابط غلط، أو الـ Apps Script محتاج Deploy جديد.')}});if(j.error)throw new Error(AR[j.error]||j.error);return j}
+function toast(t,err){const e=$('#toast');e.textContent=t;e.classList.toggle('err',!!err);e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2800)}
+async function run(fn,btn){if(btn)btn.disabled=true;try{await fn()}catch(e){toast(e.message==='Failed to fetch'?'مفيش اتصال بالنت.':e.message,true);const m=$('#main');if(m&&m.querySelector('.sk'))m.innerHTML=`<div class="empty">${ico('rf')}تعذّر تحميل البيانات. جرّب "تحديث البيانات".</div>`}if(btn)btn.disabled=false}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const skel=n=>'<div class="cards">'+'<div class="sk"></div>'.repeat(n)+'</div>';
+const closeModal=()=>{$('#modal').style.display='none'};
+
+async function enter(){const s=await call({a:'adminStats'});try{localStorage.setItem('ap',PASS)}catch(e){}$('#login').style.display='none';go('home')}
+$('#lb').onclick=e=>run(async()=>{PASS=$('#lp').value;try{await enter()}catch(x){PASS='';throw x}},e.target);
+$('#lp').onkeydown=e=>{if(e.key==='Enter')$('#lb').click()};
+$('#lo').onclick=()=>{try{localStorage.removeItem('ap')}catch(e){}PASS='';$('#lp').value='';closeModal();$('#login').style.display='flex';$('#lp').focus()};
+$('#rf').onclick=()=>go(cur);
+$$('#nav button,#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.k));
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+if(PASS)enter().catch(()=>{PASS=''});
+const V={home,cust,deals,due,sets};
+function go(k){cur=k;$$('#nav button,#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.k===k));$('#main').innerHTML=skel(3);window.scrollTo(0,0);run(()=>V[k]())}
+
+function chart(s){const W=640,H=180,P=26,T=10,m=Math.max(4,...s.visits,...s.signups),g=W/7,ch=H-P-T;let o='';
+ for(let i=0;i<=4;i++){const y=T+ch-ch*i/4;o+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#efe6e6" stroke-dasharray="${i?'3 4':'0'}"/><text x="${W}" y="${y-3}" font-size="10" text-anchor="end" fill="#a99ca0">${Math.round(m*i/4)}</text>`}
+ s.days.forEach((d,i)=>{const x=i*g+g/2,a=ch*s.visits[i]/m,b=ch*s.signups[i]/m;
+  o+=`<g><title>${d}: ${s.visits[i]} زيارة، ${s.signups[i]} عميل جديد</title><rect x="${x-19}" y="${T+ch-a}" width="17" height="${Math.max(a,1)}" rx="4" fill="#6d1a2c"/><rect x="${x+2}" y="${T+ch-b}" width="17" height="${Math.max(b,1)}" rx="4" fill="#c8912c"/><text x="${x}" y="${H-7}" font-size="11" text-anchor="middle" fill="#6f5f63">${d.slice(5)}</text></g>`});return o}
+async function home(){
+ const s=await call({a:'adminStats'});
+ $('#main').innerHTML=`<div class="topbar"><h1>نظرة عامة</h1><span class="date">${new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}</span></div>
+ <div class="kpis">${[['c1','إجمالي العملاء',s.customers,'users'],['c2','زاروا النهارده',s.visitsToday,'walk'],['c3','نقاط اتمنحت',s.issued,'plus'],['c4','نقاط اتستبدلت',s.redeemed,'gift']].map(([c,l,v,i])=>`<div class="kpi ${c}"><div class="ic">${ico(i)}</div><div class="lbl">${l}</div><div class="val">${v}</div></div>`).join('')}</div>
+ <div class="grid2"><div class="panel code"><div><div class="lbl">كود النهارده</div><div class="big">${esc(s.code)}</div><small>بيتغير لوحده كل يوم مع بداية يوم الشغل. اكتبه عند الكاشير.</small></div><button class="btn gold" id="cp">${ico('copy')} نسخ الكود</button></div>
+ <div class="panel"><div class="panel-head"><h2>آخر ٧ أيام</h2><div class="legend"><span><i class="dot" style="background:#6d1a2c"></i>زيارات</span><span><i class="dot" style="background:#c8912c"></i>عملاء جداد</span></div></div><svg viewBox="0 0 640 180" width="100%" role="img" aria-label="رسم بياني للزيارات والعملاء الجدد">${chart(s)}</svg></div></div>`;
+ $('#cp').onclick=()=>{try{navigator.clipboard.writeText(s.code)}catch(e){}toast('اتنسخ ✅')}}
+
+function cust(){
+ $('#main').innerHTML=`<div class="topbar"><h1>العملاء</h1><span class="count-pill" id="cc">0</span></div><div class="panel"><div class="srow"><div class="search">${ico('search')}<input id="s" placeholder="دوّر بالاسم أو الرقم" aria-label="بحث"></div><button class="btn" id="sb">بحث</button></div></div><div class="cards" id="lst"></div>`;
+ const load=()=>run(async()=>{$('#lst').innerHTML=skel(4);const r=await call({a:'adminCustomers',search:$('#s').value});$('#cc').textContent=r.list.length+' عميل';
+  $('#lst').innerHTML=r.list.map(c=>`<div class="card pick" tabindex="0" role="button" data-p="${esc(c.phone)}"><div class="av">${esc([...String(c.name)][0]||'')}</div><div class="info"><b>${esc(c.name)}</b><div class="meta" dir="ltr" style="text-align:right">${esc(c.phone)}${c.last?' · '+esc(c.last):''}</div></div><span class="pill">${c.points} نقطة</span></div>`).join('')||`<div class="empty">${ico('users')}مفيش نتايج. جرّب اسم أو رقم تاني.</div>`;
+  $$('.pick').forEach(el=>{const open=()=>run(async()=>modal(await call({a:'adminFind',phone:el.dataset.p}),el.dataset.p));el.onclick=open;el.onkeydown=e=>{if(e.key==='Enter')open()}})});
+ $('#sb').onclick=load;$('#s').onkeydown=e=>{if(e.key==='Enter')load()};load()}
+function modal(c,p){
+ const m=$('#modal');m.style.display='flex';const pct=c.cost?Math.min(100,Math.round(c.points/c.cost*100)):0;
+ m.innerHTML=`<div class="box"><div class="av" style="margin:0 auto 8px;width:56px;height:56px;font-size:22px">${esc([...String(c.name)][0]||'')}</div><h2>${esc(c.name)}</h2><div class="meta" dir="ltr">${esc(p)}</div><p style="margin:10px 0 0"><span class="pill">${c.points} نقطة</span></p>
+ <div class="bar"><i style="width:${pct}%"></i></div><div class="hint">${c.points>=c.cost?'وصل للمكافأة 🎉':`باقي ${c.cost-c.points} نقطة على ${esc(c.reward)}`}</div>
+ ${c.points>=c.cost?`<button class="btn" id="rd">${ico('gift')} استبدل ${esc(c.reward)} (−${c.cost})</button>`:''}
+ ${(c.deals||[]).map(d=>`<button class="btn rdd ${c.points>=d.points?'':'alt'}" data-d="${esc(d.id)}" ${c.points>=d.points?'':'disabled'}>${ico('gift')} ${esc(d.title)} (−${d.points})</button>`).join('')}
+ <hr style="border:0;border-top:1px solid var(--line);margin:16px 0 8px">
+ <input id="dl" type="number" class="ltr" placeholder="تعديل النقاط (10 أو -10)" aria-label="تعديل النقاط"><input id="rs" placeholder="السبب (إجباري)" aria-label="السبب">
+ <button class="btn alt" id="ad">نفّذ التعديل</button><button class="btn ghost" id="cl">إغلاق</button></div>`;
+ $('#cl').onclick=closeModal;
+ $$('.rdd').forEach(b=>b.onclick=()=>{if(!confirm('تأكيد الاستبدال؟'))return;run(async()=>{modal(await call({a:'adminRedeem',phone:p,deal:b.dataset.d}),p);toast('تم الاستبدال ✅');cust()},b)});
+ if($('#rd'))$('#rd').onclick=e=>{if(!confirm('تأكيد الاستبدال؟'))return;run(async()=>{modal(await call({a:'adminRedeem',phone:p}),p);toast('تم الاستبدال ✅');cust()},e.target)};
+ $('#ad').onclick=e=>run(async()=>{await call({a:'adminAdjust',phone:p,delta:$('#dl').value,reason:$('#rs').value});modal(await call({a:'adminFind',phone:p}),p);toast('تم التعديل ✅');cust()},e.target)}
+
+const TPLS=[['سالتد كراميل مجاني',450],['ميلك شيك مجاني',250],['آيس لاتيه مجاني',200],['حلو مجاني',300],['كوكيز مجانية',150],['قهوة مجانية',100]];
+async function deals(){
+ let L=(await call({a:'adminDeals'})).list;
+ $('#main').innerHTML=`<div class="topbar"><h1>العروض</h1><span class="count-pill" id="dn"></span></div>
+ <div class="panel"><div class="panel-head"><h2>قوالب جاهزة (اضغط للإضافة)</h2></div><div class="chips">${TPLS.map(([t,p],i)=>`<button class="chip" data-i="${i}">${ico('plus')} ${t} · ${p}</button>`).join('')}</div></div>
+ <div class="panel"><div class="panel-head"><h2>عرض جديد</h2></div><div class="srow"><input id="dt" placeholder="اسم العرض (مثال: ميلك شيك مجاني)" aria-label="اسم العرض"><input id="dp" type="number" min="1" class="ltr" placeholder="النقاط" aria-label="النقاط" style="max-width:110px"><button class="btn" id="da">أضف</button></div></div>
+ <div class="cards" id="dl"></div>`;
+ const draw=()=>{$('#dn').textContent=L.length+' عرض';
+  $('#dl').innerHTML=L.map(d=>`<div class="card" style="flex-wrap:wrap;${d.active?'':'opacity:.6'}"><div class="av">${ico('gift')}</div><div class="info"><b>${esc(d.title)}</b><div class="meta">${d.active?'ظاهر للعملاء':'مخفي عن العملاء'}</div></div><span class="pill">${d.points} نقطة</span><div class="dacts"><button class="btn alt sm" data-t="${esc(d.id)}">${d.active?'إخفاء':'إظهار'}</button><button class="btn alt sm" data-e="${esc(d.id)}">تعديل</button><button class="btn ghost sm" data-x="${esc(d.id)}">حذف</button></div></div>`).join('')||`<div class="empty">${ico('gift')}مفيش عروض لسه. اضغط على قالب فوق أو اعمل عرض جديد.</div>`};
+ const send=(o,b,m)=>run(async()=>{L=(await call(o)).list;draw();if(m)toast(m)},b);
+ $$('.chip').forEach(b=>b.onclick=()=>{const [t,p]=TPLS[b.dataset.i];send({a:'adminDealSave',title:t,points:p},b,'اتضاف ✅')});
+ $('#da').onclick=e=>run(async()=>{L=(await call({a:'adminDealSave',title:$('#dt').value,points:$('#dp').value})).list;$('#dt').value='';$('#dp').value='';draw();toast('اتضاف ✅')},e.target);
+ $('#dl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=L.find(x=>x.id===(b.dataset.t||b.dataset.e||b.dataset.x));if(!d)return;
+  if(b.dataset.t)send({a:'adminDealToggle',id:d.id},b);
+  else if(b.dataset.x){if(confirm('حذف "'+d.title+'"؟'))send({a:'adminDealDelete',id:d.id},b,'اتحذف')}
+  else{const t=prompt('اسم العرض',d.title);if(t===null)return;const p=prompt('عدد النقاط',d.points);if(p===null)return;send({a:'adminDealSave',id:d.id,title:t,points:p},b,'اتحفظ ✅')}};
+ draw()}
+const fill=(t,c)=>t.replaceAll('{name}',c.name).replaceAll('{points}',c.points);
+function due(){
+ TPL=TPL||'أهلاً {name}! عندك {points} نقطة مستنياك عندنا. تعالى النهارده وكمّل نقاطك ☕';
+ $('#main').innerHTML=`<div class="topbar"><h1>عملاء محتاجين تذكير</h1><span class="count-pill" id="dc">0</span></div><div class="panel"><label class="f" for="tp" style="margin:0">نص الرسالة</label><textarea id="tp" rows="3">${esc(TPL)}</textarea><div class="hint">استخدم {name} للاسم و{points} للنقاط.</div><div class="tools"><button class="btn alt" id="ld">${ico('rf')} حمّل القائمة</button></div></div><div class="cards" id="ql"></div>`;
+ $('#tp').oninput=e=>{TPL=e.target.value;if(queue.length)renderQ()};
+ $('#ld').onclick=e=>run(async()=>{queue=(await call({a:'adminDue'})).list;qi=0;renderQ()},e.target)}
+function renderQ(){
+ const left=queue.length-qi;$('#dc').textContent=`${qi}/${queue.length}`;
+ $('#ql').innerHTML=!queue.length?`<div class="empty">${ico('due')}مفيش حد محتاج تذكير دلوقتي.</div>`:queue.map((c,i)=>`<div class="card"><div class="av ${i<qi?'done':''}">${i<qi?'✓':esc([...String(c.name)][0]||'')}</div><div class="info"><b>${esc(c.name)}</b><div class="meta" dir="ltr" style="text-align:right">${esc(c.phone)}</div></div><span class="pill">${c.points} نقطة</span></div>`).join('')+(left?`<div class="panel" style="margin:8px 0 0"><div class="hint" style="margin:0 0 6px">معاينة الرسالة التالية</div><div class="msg-prev">${esc(fill($('#tp').value,queue[qi]))}</div><button class="btn" id="nx" style="width:100%;margin-top:12px">${ico('wa')} ${qi?'ابعت للي بعده':'ابدأ الإرسال'} (${esc(queue[qi].name)})</button></div>`:'<div class="empty">خلصنا ✅ كل التذكيرات اتبعتت.</div>');
+ if($('#nx'))$('#nx').onclick=sendNext}
+async function sendNext(){
+ const c=queue[qi],t=fill($('#tp').value,c);
+ window.open('https://wa.me/20'+c.phone.slice(1)+'?text='+encodeURIComponent(t),'_blank');
+ try{await call({a:'adminSent',phone:c.phone,msg:t})}catch(e){}
+ qi++;renderQ()}
+
+const KEYS=[['business_name','اسم الكافيه','اللي بيظهر للعملاء'],['checkin_points','نقاط الزيارة اليومية','عدد النقاط عن كل زيارة'],['redeem_points','نقاط الاستبدال','النقاط المطلوبة للمكافأة'],['reward_name','اسم المكافأة','مثال: قهوة مجانية'],['reminder_days','التذكير كل كام يوم','بعد كام يوم غياب يظهر العميل في التذكير']];
+async function sets(){
+ const c=await call({a:'adminSettings'});if(c.business_name)$('#bn').textContent=c.business_name;
+ $('#main').innerHTML=`<div class="topbar"><h1>الإعدادات</h1></div><div class="panel" style="max-width:560px">${KEYS.map(([k,l,h])=>`<label class="f" for="k_${k}">${l}</label><input id="k_${k}" value="${esc(c[k]??'')}"><div class="hint">${h}</div>`).join('')}<button class="btn" id="sv" style="margin-top:16px;width:100%">احفظ الإعدادات</button></div>`;
+ $('#sv').onclick=e=>run(async()=>{const set={};KEYS.forEach(([k])=>set[k]=$('#k_'+k).value);await call({a:'adminSettings',set});toast('اتحفظ ✅')},e.target)}
+</script></body></html>
